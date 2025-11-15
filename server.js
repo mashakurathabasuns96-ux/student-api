@@ -10,10 +10,10 @@ const PORT = process.env.PORT || 3000;
 app.use(cors());
 app.use(express.json());
 
-// Path to file
+// Path to the data file
 const DATA_FILE = path.join(__dirname, "data", "students.json");
 
-// Helper: Read file
+// Read students from file
 function readStudents() {
   try {
     return JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
@@ -22,19 +22,19 @@ function readStudents() {
   }
 }
 
-// Helper: Write file
+// Write students to file
 function writeStudents(data) {
   fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 2));
 }
 
 // GET — All students
-app.get("/api/students", (req, res) => {
+app.get("/", (req, res) => {
   const students = readStudents();
   res.json(students);
 });
 
-// POST — Add new student
-app.post("/api/students", (req, res) => {
+// POST — Add a new student (POST /)
+app.post("/", (req, res) => {
   const { name, age, course, year, status } = req.body;
 
   if (!name || !course || !year) {
@@ -63,10 +63,7 @@ app.post("/api/students", (req, res) => {
   res.status(201).json(newStudent);
 });
 
-app.get("/", (req, res) => {
-  res.send("Student API is running");
-});
-
+// Server running
 app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
+  console.log(`Server running on http://localhost:${PORT}`);
 });
